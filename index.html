@@ -1128,6 +1128,255 @@
         .capstone-feature { padding: 2.25rem 1.5rem; }
         .capstone-forms { gap: 1rem; }
     }
+
+    /* ---------- Cohort 1 Recap page ---------- */
+
+    .recap-banner {
+        display: inline-block;
+        margin-top: 1.5rem;
+        color: white;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        opacity: 0.95;
+    }
+
+    .recap-stats .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 2rem;
+    }
+
+    /* Photo slots: show a labeled placeholder until the image file exists */
+    .photo-slot {
+        position: relative;
+        background: var(--soft-beige);
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: zoom-in;
+    }
+
+    .photo-slot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s ease;
+    }
+
+    .photo-slot:hover img { transform: scale(1.04); }
+
+    .photo-slot.empty {
+        cursor: default;
+        border: 2px dashed var(--light-maroon);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .photo-slot.empty img { display: none; }
+
+    .photo-slot.empty::after {
+        content: 'Add photo: ' attr(data-file);
+        color: var(--deep-maroon);
+        font-size: 0.85rem;
+        font-weight: 600;
+        word-break: break-all;
+    }
+
+    .photo-caption {
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        padding: 2rem 1rem 0.9rem;
+        background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+        color: white;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .photo-slot.empty .photo-caption { display: none; }
+
+    .recap-gallery {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 200px;
+        grid-auto-flow: dense;
+        gap: 1rem;
+    }
+
+    .recap-gallery .photo-slot.wide { grid-column: span 2; }
+    .recap-gallery .photo-slot.tall { grid-row: span 2; }
+    .recap-gallery .photo-slot.big { grid-column: span 2; grid-row: span 2; }
+
+    /* Countries */
+    .country-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .country-chip {
+        background: white;
+        border: 1px solid rgba(139, 75, 92, 0.25);
+        color: var(--deep-maroon);
+        padding: 0.5rem 1.1rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    /* Week recap */
+    .recap-weeks {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .recap-week {
+        background: white;
+        border-top: 4px solid var(--primary-maroon);
+        border-radius: 10px;
+        padding: 1.75rem;
+        box-shadow: 0 4px 20px rgba(139, 75, 92, 0.08);
+    }
+
+    .recap-week h4 {
+        font-family: 'Spectral', serif;
+        color: var(--primary-maroon);
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin: 0.6rem 0;
+    }
+
+    .recap-week p { color: var(--warm-gray); font-size: 0.95rem; line-height: 1.65; }
+
+    /* Project showcase */
+    .project-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+
+    .project-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(139, 75, 92, 0.12);
+        box-shadow: 0 4px 20px rgba(139, 75, 92, 0.08);
+        transition: all 0.35s ease;
+    }
+
+    .project-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 32px rgba(139, 75, 92, 0.18);
+    }
+
+    .project-card .photo-slot { height: 200px; border-radius: 0; }
+
+    .project-body { padding: 1.75rem; }
+
+    .project-type {
+        display: inline-block;
+        background: var(--soft-beige);
+        color: var(--deep-maroon);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.3rem 0.75rem;
+        border-radius: 5px;
+        margin-bottom: 0.9rem;
+    }
+
+    .project-body h3 {
+        font-family: 'Spectral', serif;
+        color: var(--primary-maroon);
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+    }
+
+    .project-fellow {
+        color: var(--charcoal);
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 0.9rem;
+    }
+
+    .project-body p { color: var(--warm-gray); font-size: 0.95rem; line-height: 1.7; }
+
+    /* Fellow reflections */
+    .quote-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .quote-card {
+        background: var(--cream);
+        border-left: 4px solid var(--primary-maroon);
+        border-radius: 10px;
+        padding: 2rem;
+    }
+
+    .quote-card blockquote {
+        font-family: 'Spectral', serif;
+        font-size: 1.15rem;
+        line-height: 1.6;
+        color: var(--charcoal);
+        margin-bottom: 1.2rem;
+    }
+
+    .quote-card cite {
+        font-style: normal;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--primary-maroon);
+    }
+
+    /* Lightbox */
+    .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(20, 15, 15, 0.92);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 2000;
+        padding: 2rem;
+        cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+        max-width: 100%;
+        max-height: 82vh;
+        border-radius: 8px;
+        object-fit: contain;
+    }
+
+    .lightbox-caption {
+        color: white;
+        margin-top: 1rem;
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    @media (max-width: 768px) {
+        .recap-gallery {
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: 160px;
+        }
+        .recap-gallery .photo-slot.big { grid-column: span 2; grid-row: span 2; }
+        .recap-gallery .photo-slot.tall { grid-row: span 1; }
+    }
 </style>
 </head>
 <body>
@@ -1408,6 +1657,7 @@
                 <p class="fellowship-meta">
                     Free · Fully remote · Open to ages 12+ worldwide · No coding experience required
                 </p>
+                <a href="#" class="recap-banner" onclick="showPage('fellowship-recap'); return false;">See photos and results from Cohort 1 &rarr;</a>
             </div>
         </div>
     </div>
@@ -1654,6 +1904,244 @@
     </div>
 </section>
 
+        <!-- =====================================================
+             Cohort 1 Recap Page
+             HOW TO FILL THIS IN:
+             - Photos: save image files next to this HTML file using the
+               names in each data-file="..." attribute (IMG_0821.png, etc.).
+               Until a file exists, the slot shows "Add photo: <filename>".
+               To add more photos, copy any <div class="photo-slot"> block.
+             - Stats: replace each "—" in .stat-number.
+             - Text marked [EDIT] is placeholder copy. Replace or delete it.
+             ===================================================== -->
+        <section id="fellowship-recap" class="page">
+
+            <!-- Hero -->
+            <div class="fellowship-hero">
+                <div class="container">
+                    <div class="fellowship-hero-content">
+                        <div class="fellowship-badge">Cohort 1 &middot; August 2026</div>
+                        <h1>The First CogniCode Global Fellowship</h1>
+                        <p class="fellowship-lede">
+                            For four weeks, young people from 18 countries studied how AI systems shape human thinking,
+                            then built projects designed to protect it. This is what they made.
+                        </p>
+                        <div class="cta-group">
+                            <a href="#recap-gallery" class="cta-button" onclick="document.getElementById('recap-gallery').scrollIntoView({behavior:'smooth'}); return false;">See the Photos</a>
+                            <a href="#recap-projects" class="cta-button secondary" onclick="document.getElementById('recap-projects').scrollIntoView({behavior:'smooth'}); return false;">See the Projects</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats strip: replace each — with the real number -->
+            <div class="impact-stats recap-stats">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat">
+                            <div class="stat-number">—</div>
+                            <div class="stat-label">Fellows</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">18</div>
+                            <div class="stat-label">Countries</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">—</div>
+                            <div class="stat-label">Capstone Projects</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">—</div>
+                            <div class="stat-label">Chapters Launched</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">—</div>
+                            <div class="stat-label">Live Sessions</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">—</div>
+                            <div class="stat-label">Certificates Awarded</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="section">
+
+                    <!-- Countries: replace each chip with a country name; add or remove chips as needed -->
+                    <div class="section-header">
+                        <h2>Where Our Fellows Joined From</h2>
+                        <p>One cohort, 18 countries, every session recorded for every time zone.</p>
+                    </div>
+                    <div class="country-list">
+                        <span class="country-chip">Country 1</span>
+                        <span class="country-chip">Country 2</span>
+                        <span class="country-chip">Country 3</span>
+                        <span class="country-chip">Country 4</span>
+                        <span class="country-chip">Country 5</span>
+                        <span class="country-chip">Country 6</span>
+                        <span class="country-chip">Country 7</span>
+                        <span class="country-chip">Country 8</span>
+                        <span class="country-chip">Country 9</span>
+                        <span class="country-chip">Country 10</span>
+                        <span class="country-chip">Country 11</span>
+                        <span class="country-chip">Country 12</span>
+                        <span class="country-chip">Country 13</span>
+                        <span class="country-chip">Country 14</span>
+                        <span class="country-chip">Country 15</span>
+                        <span class="country-chip">Country 16</span>
+                        <span class="country-chip">Country 17</span>
+                        <span class="country-chip">Country 18</span>
+                    </div>
+
+                    <!-- Photo gallery -->
+                    <div id="recap-gallery" class="section-header" style="margin-top:5rem;">
+                        <h2>Photos from Cohort 1</h2>
+                        <p>Live sessions, project work, and the Global Showcase. Click any photo to enlarge it.</p>
+                    </div>
+                    <div class="recap-gallery">
+                        <div class="photo-slot big" data-file="IMG_0821.png">
+                            <img src="IMG_0821.png" alt="[EDIT] Global Showcase session">
+                            <div class="photo-caption">[EDIT] Global Showcase, August 28</div>
+                        </div>
+                        <div class="photo-slot" data-file="IMG_9170.png">
+                            <img src="IMG_9170.png" alt="[EDIT] Week 1 kickoff">
+                            <div class="photo-caption">[EDIT] Week 1 kickoff</div>
+                        </div>
+                        <div class="photo-slot" data-file="fellowship-3.jpg">
+                            <img src="fellowship-3.jpg" alt="[EDIT] Live session">
+                            <div class="photo-caption">[EDIT] Week 2 live session</div>
+                        </div>
+                        <div class="photo-slot" data-file="fellowship-4.jpg">
+                            <img src="fellowship-4.jpg" alt="[EDIT] Fellow presenting">
+                            <div class="photo-caption">[EDIT] Fellow presenting a capstone</div>
+                        </div>
+                        <div class="photo-slot" data-file="fellowship-5.jpg">
+                            <img src="fellowship-5.jpg" alt="[EDIT] Project work">
+                            <div class="photo-caption">[EDIT] Week 3 project scoping</div>
+                        </div>
+                        <div class="photo-slot" data-file="fellowship-6.jpg">
+                            <img src="fellowship-6.jpg" alt="[EDIT] Chapter launch">
+                            <div class="photo-caption">[EDIT] Chapter launch</div>
+                        </div>
+                        <div class="photo-slot wide" data-file="fellowship-7.jpg">
+                            <img src="fellowship-7.jpg" alt="[EDIT] Cohort group photo">
+                            <div class="photo-caption">[EDIT] Cohort 1 group call</div>
+                        </div>
+                        <div class="photo-slot" data-file="fellowship-8.jpg">
+                            <img src="fellowship-8.jpg" alt="[EDIT] Certificate">
+                            <div class="photo-caption">[EDIT] Certificates</div>
+                        </div>
+                    </div>
+
+                    <!-- Week-by-week recap -->
+                    <div class="section-header" style="margin-top:5rem;">
+                        <h2>What the Four Weeks Covered</h2>
+                    </div>
+                    <div class="recap-weeks">
+                        <div class="recap-week">
+                            <div class="week-tag">Week 1</div>
+                            <h4>Cognitive Autonomy</h4>
+                            <p>[EDIT] One or two sentences on what fellows did and discussed this week.</p>
+                        </div>
+                        <div class="recap-week">
+                            <div class="week-tag">Week 2</div>
+                            <h4>How the Systems Work</h4>
+                            <p>[EDIT] One or two sentences on what fellows did and discussed this week.</p>
+                        </div>
+                        <div class="recap-week">
+                            <div class="week-tag">Week 3</div>
+                            <h4>Building for Human Flourishing</h4>
+                            <p>[EDIT] One or two sentences on what fellows did and discussed this week.</p>
+                        </div>
+                        <div class="recap-week">
+                            <div class="week-tag">Week 4</div>
+                            <h4>Local Translation and Chapter Launch</h4>
+                            <p>[EDIT] One or two sentences on what fellows did and discussed this week.</p>
+                        </div>
+                    </div>
+
+                    <!-- Capstone project showcase: copy a .project-card block to add more -->
+                    <div id="recap-projects" class="section-header" style="margin-top:5rem;">
+                        <h2>Capstone Projects</h2>
+                        <p>Every fellow built a project around one question: how does this protect human flourishing?</p>
+                    </div>
+                    <div class="project-grid">
+                        <div class="project-card">
+                            <div class="photo-slot" data-file="project-1.jpg">
+                                <img src="project-1.jpg" alt="[EDIT] Screenshot of project 1">
+                            </div>
+                            <div class="project-body">
+                                <span class="project-type">Tool</span>
+                                <h3>[EDIT] Project Name</h3>
+                                <div class="project-fellow">[EDIT] Fellow Name &middot; Country</div>
+                                <p>[EDIT] Who the user is, what the project does, and how it protects their cognitive autonomy.</p>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <div class="photo-slot" data-file="project-2.jpg">
+                                <img src="project-2.jpg" alt="[EDIT] Screenshot of project 2">
+                            </div>
+                            <div class="project-body">
+                                <span class="project-type">Intervention</span>
+                                <h3>[EDIT] Project Name</h3>
+                                <div class="project-fellow">[EDIT] Fellow Name &middot; Country</div>
+                                <p>[EDIT] Who the user is, what the project does, and how it protects their cognitive autonomy.</p>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <div class="photo-slot" data-file="project-3.jpg">
+                                <img src="project-3.jpg" alt="[EDIT] Screenshot of project 3">
+                            </div>
+                            <div class="project-body">
+                                <span class="project-type">Localized Curriculum</span>
+                                <h3>[EDIT] Project Name</h3>
+                                <div class="project-fellow">[EDIT] Fellow Name &middot; Country</div>
+                                <p>[EDIT] Who the user is, what the project does, and how it protects their cognitive autonomy.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fellow reflections: use real quotes with the fellow's permission; delete this block if you have none -->
+                    <div class="section-header" style="margin-top:5rem;">
+                        <h2>From the Fellows</h2>
+                    </div>
+                    <div class="quote-grid">
+                        <div class="quote-card">
+                            <blockquote>[EDIT] Paste a fellow's reflection here.</blockquote>
+                            <cite>[EDIT] Fellow Name, Country</cite>
+                        </div>
+                        <div class="quote-card">
+                            <blockquote>[EDIT] Paste a fellow's reflection here.</blockquote>
+                            <cite>[EDIT] Fellow Name, Country</cite>
+                        </div>
+                        <div class="quote-card">
+                            <blockquote>[EDIT] Paste a fellow's reflection here.</blockquote>
+                            <cite>[EDIT] Fellow Name, Country</cite>
+                        </div>
+                    </div>
+
+                    <!-- Next cohort CTA -->
+                    <div class="center-content" style="margin-top:5rem;">
+                        <h3>Join the Next Cohort</h3>
+                        <p>Want to hear when applications for Cohort 2 open, or partner with us to bring the fellowship to your community?</p>
+                        <div class="cta-group">
+                            <a href="#" class="cta-button" style="background: var(--primary-maroon); color: white;" onclick="showPage('contact'); return false;">Get in Touch</a>
+                            <a href="#" class="cta-button" style="background: white; color: var(--primary-maroon); border: 2px solid var(--primary-maroon);" onclick="showPage('fellowship'); return false;">About the Fellowship</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox for recap photos -->
+        <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+            <img id="lightboxImg" src="" alt="">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+
         <!-- About Page -->
         <section id="about" class="page">
             <div class="container">
@@ -1766,6 +2254,7 @@
                     <a href="#" onclick="showPage('mindshield'); return false;">MindShield</a>
                     <a href="#" onclick="showPage('workshops'); return false;">Workshops</a>
                     <a href="#" onclick="showPage('fellowship'); return false;">Fellowship</a>
+                    <a href="#" onclick="showPage('fellowship-recap'); return false;">Cohort 1 Recap</a>
                     <a href="https://cogninotes.substack.com" target="_blank">CogniNotes</a>
                 </div>
                 <div class="footer-section">
@@ -1875,6 +2364,31 @@
             });
             thumb.classList.add('active');
         }
+
+        // Recap photo slots: show a placeholder when the file is missing, open lightbox when present
+        document.querySelectorAll('.photo-slot').forEach(function(slot) {
+            var img = slot.querySelector('img');
+            if (!img) return;
+            function markEmpty() { slot.classList.add('empty'); }
+            img.addEventListener('error', markEmpty);
+            if (img.complete && img.naturalWidth === 0) markEmpty();
+            slot.addEventListener('click', function() {
+                if (slot.classList.contains('empty')) return;
+                var cap = slot.querySelector('.photo-caption');
+                document.getElementById('lightboxImg').src = img.src;
+                document.getElementById('lightboxImg').alt = img.alt;
+                document.getElementById('lightboxCaption').textContent = cap ? cap.textContent : '';
+                document.getElementById('lightbox').classList.add('open');
+            });
+        });
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
 
         // Close mobile menu on outside click
         document.addEventListener('click', function(e) {
